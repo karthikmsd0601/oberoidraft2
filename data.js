@@ -43,8 +43,8 @@ window.APP_DATA = {
       { id: 'video-gallery', label: 'Video Gallery' },
       { id: 'learning-events', label: 'Learning Events' },
       { id: 'erp-winners', label: 'ERP Winners' },
-      { id: 'job-postings', label: 'Job Postings' },
       { id: 'holiday-calendar', label: 'Holiday Calendar' },
+      { id: 'photo-gallery', label: 'Photo Gallery' },
     ],
     // Shortcut cards: each card is the exact card from the supplied design (11 Nov 2026), cropped losslessly —
     // photo, panel gradient, icon, label and arrow button. w × h = the card's size in the design (keeps proportions);

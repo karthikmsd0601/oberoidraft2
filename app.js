@@ -469,7 +469,6 @@
     start();
   }
 
-  const dashJobs = () => secPanel('job-postings', 'Job Postings', jobsCards(H.jobs), { right: searchBox('Search by title...', 'data-filter-jobs', 'sm'), foot: viewAll('View More', '#hr-admin/jobPostings'), ico: 'work', cls: 'jobs-w' });
 
   // Learning Events: the next upcoming session (date page, title, when / where / host) and, below it, the one after.
   // Sources: the Home sample (H.learningEvent) + the Learning & Development list; past dates and duplicates are dropped.
@@ -1199,11 +1198,22 @@
     ypSet($('[data-yp="tg"]'), yr);
   }
 
+  // Photo Gallery on Home: up to 4 albums from the latest album year (newest first); "View all" and each album open the
+  // full Photo Gallery on Training & Events (an album opens there in the viewer).
+  const HOME_ALBUMS = 4;
+  const dashGallery = () => {
+    const yr = tgYears()[0];
+    const list = TE.albums.map((x, i) => [x, i]).filter(([x]) => x.year === yr).slice(0, HOME_ALBUMS);
+    if (!list.length) return '';
+    return secPanel('photo-gallery', 'Photo Gallery', `<div class="tg-albums hg-albums">${list.map(([al, i]) => `<a class="tg-album" href="#training-events/photo-gallery" data-home-album="${i}"><span class="tg-cover">${img(al.photos[0], '')}</span><span class="tg-album-t"><b>${esc(al.title)}</b><small>${al.count} photos</small></span></a>`).join('')}</div>`,
+      { ico: 'image', sub: `Latest albums from ${yr}`, right: viewAll('View all', '#training-events/photo-gallery'), cls: 'hg-w' });
+  };
+
   // ---------- Pages ----------
   const pages = {
     // Home — interactive dashboard: shortcuts, banners, birthdays, main column + side rail (with no learning event the
     // Learning Events card is left out and the Video Gallery takes the full width below Today's Menu / Holiday Calendar),
-    // then the full-width recognition carousel (ERP winners / Everyday Hero) and job postings.
+    // then the full-width recognition carousel (ERP winners / Everyday Hero) and the Photo Gallery (latest albums).
     home: () => `<div class="dash">
       ${dashShortcuts()}
       ${bannerCarousel()}
@@ -1223,7 +1233,7 @@
       </div>
       <div class="dash-wide">${dashVideos()}</div>`}
       ${dashReco()}
-      ${dashJobs()}
+      ${dashGallery()}
     </div>`,
 
     corporate: () => `${corpMedia()}${corpPolicies()}${corpVideos()}`,
@@ -1718,6 +1728,7 @@
     renderSidebar(active);
     renderTopbar(active);
     const content = $('#content');
+    document.body.dataset.page = active; // Home has its own colours (logo green / grey), scoped in styles.css
     content.innerHTML = `<div class="page">${pages[active]()}</div>`;
     content.querySelectorAll('[data-cal]').forEach(renderCal);
     renderMenu(D.menu.active);
@@ -1779,6 +1790,11 @@
       if (pop) pop.hidden = true;
     });
   }
+  // A Home album card opens that album in the Training & Events Photo Gallery viewer
+  document.addEventListener('click', (e) => {
+    const ha = e.target.closest('[data-home-album]');
+    if (ha) { tgAlbum = +ha.dataset.homeAlbum; tgPhoto = 0; }
+  });
   document.addEventListener('click', (e) => {
     const popBtn = e.target.closest('[data-pop]');
     if (popBtn) {
