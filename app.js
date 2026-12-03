@@ -1211,29 +1211,23 @@
 
   // ---------- Pages ----------
   const pages = {
-    // Home — interactive dashboard: shortcuts, banners, birthdays, main column + side rail (with no learning event the
-    // Learning Events card is left out and the Video Gallery takes the full width below Today's Menu / Holiday Calendar),
-    // then the full-width recognition carousel (ERP winners / Everyday Hero) and the Photo Gallery (latest albums).
+    // Home — interactive dashboard: shortcuts, banners, birthdays, Today's Menu + Holiday Calendar, the Photo Gallery
+    // (latest albums), the recognition carousel (ERP winners / Everyday Hero), then Video Gallery + Learning Events
+    // (Learning Events shows "No Events" when nothing is upcoming).
     home: () => `<div class="dash">
       ${dashShortcuts()}
       ${bannerCarousel()}
       ${dashBirthdays()}
-      ${leUp().length ? `<div class="dash-cols">
-        <div class="dash-main">
-          ${dashMenu()}
-          ${dashVideos()}
-        </div>
-        <aside class="dash-rail">
-          ${dashHolidays()}
-          ${dashLearning()}
-        </aside>
-      </div>` : `<div class="dash-cols">
+      <div class="dash-cols">
         <div class="dash-main">${dashMenu()}</div>
         <aside class="dash-rail">${dashHolidays()}</aside>
       </div>
-      <div class="dash-wide">${dashVideos()}</div>`}
-      ${dashReco()}
       ${dashGallery()}
+      ${dashReco()}
+      <div class="dash-cols dash-cols-le">
+        <div class="dash-main">${dashVideos()}</div>
+        <aside class="dash-rail">${dashLearning()}</aside>
+      </div>
     </div>`,
 
     corporate: () => `${corpMedia()}${corpPolicies()}${corpVideos()}`,

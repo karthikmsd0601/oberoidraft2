@@ -3345,3 +3345,5 @@ body[data-page="home"] .sx-dot { box-shadow: 0 0 0 3px rgba(164, 167, 121, 0.45)
 :root[data-theme="dark"] body[data-page="home"] { --navy: #c9cca2; }
 :root[data-theme="dark"] body[data-page="home"] :is(.vg-play, .vg-mini, .le-next-h, .yp-btn svg) { color: #c9cca2; }
 :root[data-theme="dark"] body[data-page="home"] .lb-thumb[aria-pressed="true"] { border-color: #c9cca2; }
+/* Home: Video Gallery + Learning Events row — Learning Events (alone in the rail) stretches to the Video Gallery's height */
+@media (min-width: 1101px) { .dash-cols-le .dash-rail { grid-template-rows: minmax(0, 1fr); } }
